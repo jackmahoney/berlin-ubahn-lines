@@ -223,7 +223,140 @@ def a_star_shortest_all_lines(line_to_order: Dict[str, List[str]], station_to_li
 
     raise RuntimeError("No route found that rides every line exactly once. (Graph might be disconnected with current constraints.)")
 
-from typing import List
+
+def render_route_diagram_vertical(route: List[Segment], path: str) -> None:
+    """
+    Vertical (top-to-bottom) schematic of the route.
+    - Each hop is a vertical segment; colors follow the U-line.
+    - Station dots with alternating left/right labels.
+    - Compact legend at the bottom.
+    """
+    if not route:
+        print("[diagram] No route to render.")
+        return
+
+    LINE_COLORS = {
+        "U1": "#6DB33F",
+        "U2": "#E31E2D",
+        "U3": "#00A18E",
+        "U4": "#FFD300",
+        "U5": "#7C4E1F",
+        "U6": "#7F2787",
+        "U7": "#0F67B5",
+        "U8": "#1F3A93",
+        "U9": "#F39C12",
+    }
+    def color_for(line_code: str) -> str:
+        return LINE_COLORS.get(line_code.upper(), "#333333")
+
+    # Build complete station chain across segments (merge joint duplicates)
+    stations: List[str] = []
+    segment_spans = []  # (start_index, end_index_exclusive, line_code)
+    cur_index = 0
+    for seg in route:
+        stops = seg.stops
+        if not stations:
+            stations.extend(stops)
+            segment_spans.append((0, len(stops)-1, seg.line.upper()))
+            cur_index = len(stops)-1
+        else:
+            if stops and stations[-1] == stops[0]:
+                stations.extend(stops[1:])
+                span_start = cur_index
+                cur_index = cur_index + (len(stops)-1)
+                segment_spans.append((span_start, cur_index, seg.line.upper()))
+            else:
+                stations.extend(stops)
+                span_start = cur_index
+                cur_index = cur_index + len(stops)
+                segment_spans.append((span_start, cur_index, seg.line.upper()))
+
+    # Layout (phone friendly)
+    hop_gap   = 90   # vertical gap per hop
+    margin_x  = 24
+    margin_y  = 24
+    rail_x    = margin_x + 140  # room for left labels
+    r         = 5
+
+    width  = max(360, rail_x + 160)         # ~mobile width
+    height = margin_y*2 + hop_gap * max(1, (len(stations)-1)) + 160
+
+    # coordinates per station index (x fixed, y grows)
+    coords = {i: (rail_x, margin_y + i * hop_gap) for i in range(len(stations))}
+
+    def esc(t: str) -> str:
+        return (t.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;"))
+
+    parts = []
+    parts.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+                 f'viewBox="0 0 {width} {height}">')
+    parts.append('<rect x="0" y="0" width="100%" height="100%" fill="white"/>')
+    parts.append(f'<text x="{width/2:.1f}" y="20" text-anchor="middle" '
+                 f'font-family="Inter,Arial" font-size="16" font-weight="600">'
+                 f'Berlin U-Bahn — ride every line once (schematic)</text>')
+
+    # Backbone
+    for i in range(len(stations)-1):
+        x1,y1 = coords[i]
+        x2,y2 = coords[i+1]
+        parts.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" '
+                     f'stroke="#E0E0E0" stroke-width="10" stroke-linecap="round"/>')
+
+    # Colored segments
+    for a, b, line_code in segment_spans:
+        for i in range(a, b):
+            x1,y1 = coords[i]
+            x2,y2 = coords[i+1]
+            parts.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" '
+                         f'stroke="{color_for(line_code)}" stroke-width="6" stroke-linecap="round"/>')
+        mid_i = (a + b) // 2
+        mx,my = coords[mid_i]
+        parts.append(f'<text x="{mx+10}" y="{my-8}" font-family="Inter,Arial" font-size="12" '
+                     f'fill="{color_for(line_code)}">{esc(line_code)}</text>')
+
+    # Stations + labels (alternate sides)
+    change_indices = {span[1] for span in segment_spans}
+    for i, name in enumerate(stations):
+        x,y = coords[i]
+        parts.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="white" stroke="#111" stroke-width="2"/>')
+        is_left = (i % 2 == 0)
+        dx = -10 if is_left else 10
+        anchor = "end" if is_left else "start"
+        label = name
+        if i == 0:
+            label = f"START: {name}"
+        elif i in change_indices:
+            label = f"Change @ {name}"
+        parts.append(f'<text x="{x+dx}" y="{y+4}" text-anchor="{anchor}" '
+                     f'font-family="Inter,Arial" font-size="12">{esc(label)}</text>')
+
+    # Legend at bottom
+    legend_y = margin_y + hop_gap * max(1, (len(stations)-1)) + 50
+    legend_x = margin_x
+    parts.append(f'<text x="{legend_x}" y="{legend_y-14}" font-family="Inter,Arial" '
+                 f'font-size="12" font-weight="600">Legend</text>')
+    dy = 18
+    for i, lc in enumerate(sorted({lc for _,_,lc in segment_spans})):
+        y = legend_y + i*dy
+        parts.append(f'<rect x="{legend_x}" y="{y-10}" width="18" height="10" fill="{color_for(lc)}"/>')
+        parts.append(f'<text x="{legend_x+26}" y="{y-2}" font-family="Inter,Arial" font-size="12">{esc(lc)}</text>')
+
+    parts.append('</svg>')
+    svg = "\n".join(parts)
+
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(svg)
+    print(f"[diagram] Wrote vertical SVG: {path}")
+
+    # Optional PNG if cairosvg present
+    try:
+        import cairosvg  # optional
+        png_path = path.rsplit(".", 1)[0] + ".png"
+        cairosvg.svg2png(bytestring=svg.encode("utf-8"), write_to=png_path)
+        print(f"[diagram] Wrote PNG: {png_path}")
+    except Exception as e:
+        print(f"[diagram] PNG not produced (cairosvg missing or failed): {e.__class__.__name__}")
 
 def render_route_diagram(route: List[Segment], path: str) -> None:
     """
@@ -400,6 +533,7 @@ def main():
     print(f"\nTotal stations traveled (hops): {cost}")
     # Render
     render_route_diagram(route, "./assets/route.svg")
+    render_route_diagram_vertical(route, "./assets/route-vertical.svg")
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="1648" viewBox="0 0 360 1648">
+<rect x="0" y="0" width="100%" height="100%" fill="white"/>
+<text x="180.0" y="20" text-anchor="middle" font-family="Inter,Arial" font-size="16" font-weight="600">Berlin U-Bahn — ride every line once (schematic)</text>
+<line x1="164" y1="24" x2="164" y2="114" stroke="#E0E0E0" stroke-width="10" stroke-linecap="round"/>
+<line x1="164" y1="114" x2="164" y2="204" stroke="#E0E0E0" stroke-width="10" stroke-linecap="round"/>
+<line x1="164" y1="204" x2="164" y2="294" stroke="#E0E0E0" stroke-width="10" stroke-linecap="round"/>
+<line x1="164" y1="294" x2="164" y2="384" stroke="#E0E0E0" stroke-width="10" stroke-linecap="round"/>
+<line x1="164" y1="384" x2="164" y2="474" stroke="#E0E0E0" stroke-width="10" stroke-linecap="round"/>
+<line x1="164" y1="474" x2="164" y2="564" stroke="#E0E0E0" stroke-width="10" stroke-linecap="round"/>
+<line x1="164" y1="564" x2="164" y2="654" stroke="#E0E0E0" stroke-width="10" stroke-linecap="round"/>
+<line x1="164" y1="654" x2="164" y2="744" stroke="#E0E0E0" stroke-width="10" stroke-linecap="round"/>
+<line x1="164" y1="744" x2="164" y2="834" stroke="#E0E0E0" stroke-width="10" stroke-linecap="round"/>
+<line x1="164" y1="834" x2="164" y2="924" stroke="#E0E0E0" stroke-width="10" stroke-linecap="round"/>
+<line x1="164" y1="924" x2="164" y2="1014" stroke="#E0E0E0" stroke-width="10" stroke-linecap="round"/>
+<line x1="164" y1="1014" x2="164" y2="1104" stroke="#E0E0E0" stroke-width="10" stroke-linecap="round"/>
+<line x1="164" y1="1104" x2="164" y2="1194" stroke="#E0E0E0" stroke-width="10" stroke-linecap="round"/>
+<line x1="164" y1="1194" x2="164" y2="1284" stroke="#E0E0E0" stroke-width="10" stroke-linecap="round"/>
+<line x1="164" y1="1284" x2="164" y2="1374" stroke="#E0E0E0" stroke-width="10" stroke-linecap="round"/>
+<line x1="164" y1="1374" x2="164" y2="1464" stroke="#E0E0E0" stroke-width="10" stroke-linecap="round"/>
+<line x1="164" y1="24" x2="164" y2="114" stroke="#F39C12" stroke-width="6" stroke-linecap="round"/>
+<line x1="164" y1="114" x2="164" y2="204" stroke="#F39C12" stroke-width="6" stroke-linecap="round"/>
+<text x="174" y="106" font-family="Inter,Arial" font-size="12" fill="#F39C12">U9</text>
+<line x1="164" y1="204" x2="164" y2="294" stroke="#0F67B5" stroke-width="6" stroke-linecap="round"/>
+<text x="174" y="196" font-family="Inter,Arial" font-size="12" fill="#0F67B5">U7</text>
+<line x1="164" y1="294" x2="164" y2="384" stroke="#FFD300" stroke-width="6" stroke-linecap="round"/>
+<line x1="164" y1="384" x2="164" y2="474" stroke="#FFD300" stroke-width="6" stroke-linecap="round"/>
+<text x="174" y="376" font-family="Inter,Arial" font-size="12" fill="#FFD300">U4</text>
+<line x1="164" y1="474" x2="164" y2="564" stroke="#E31E2D" stroke-width="6" stroke-linecap="round"/>
+<line x1="164" y1="564" x2="164" y2="654" stroke="#E31E2D" stroke-width="6" stroke-linecap="round"/>
+<text x="174" y="556" font-family="Inter,Arial" font-size="12" fill="#E31E2D">U2</text>
+<line x1="164" y1="654" x2="164" y2="744" stroke="#6DB33F" stroke-width="6" stroke-linecap="round"/>
+<text x="174" y="646" font-family="Inter,Arial" font-size="12" fill="#6DB33F">U1</text>
+<line x1="164" y1="744" x2="164" y2="834" stroke="#00A18E" stroke-width="6" stroke-linecap="round"/>
+<text x="174" y="736" font-family="Inter,Arial" font-size="12" fill="#00A18E">U3</text>
+<line x1="164" y1="834" x2="164" y2="924" stroke="#7F2787" stroke-width="6" stroke-linecap="round"/>
+<line x1="164" y1="924" x2="164" y2="1014" stroke="#7F2787" stroke-width="6" stroke-linecap="round"/>
+<line x1="164" y1="1014" x2="164" y2="1104" stroke="#7F2787" stroke-width="6" stroke-linecap="round"/>
+<text x="174" y="916" font-family="Inter,Arial" font-size="12" fill="#7F2787">U6</text>
+<line x1="164" y1="1104" x2="164" y2="1194" stroke="#7C4E1F" stroke-width="6" stroke-linecap="round"/>
+<line x1="164" y1="1194" x2="164" y2="1284" stroke="#7C4E1F" stroke-width="6" stroke-linecap="round"/>
+<line x1="164" y1="1284" x2="164" y2="1374" stroke="#7C4E1F" stroke-width="6" stroke-linecap="round"/>
+<text x="174" y="1186" font-family="Inter,Arial" font-size="12" fill="#7C4E1F">U5</text>
+<line x1="164" y1="1374" x2="164" y2="1464" stroke="#1F3A93" stroke-width="6" stroke-linecap="round"/>
+<text x="174" y="1366" font-family="Inter,Arial" font-size="12" fill="#1F3A93">U8</text>
+<circle cx="164" cy="24" r="5" fill="white" stroke="#111" stroke-width="2"/>
+<text x="154" y="28" text-anchor="end" font-family="Inter,Arial" font-size="12">START: Spichernstr.</text>
+<circle cx="164" cy="114" r="5" fill="white" stroke="#111" stroke-width="2"/>
+<text x="174" y="118" text-anchor="start" font-family="Inter,Arial" font-size="12">Güntzelstr.</text>
+<circle cx="164" cy="204" r="5" fill="white" stroke="#111" stroke-width="2"/>
+<text x="154" y="208" text-anchor="end" font-family="Inter,Arial" font-size="12">Change @ Berliner Str.</text>
+<circle cx="164" cy="294" r="5" fill="white" stroke="#111" stroke-width="2"/>
+<text x="174" y="298" text-anchor="start" font-family="Inter,Arial" font-size="12">Change @ Bayerischer Platz</text>
+<circle cx="164" cy="384" r="5" fill="white" stroke="#111" stroke-width="2"/>
+<text x="154" y="388" text-anchor="end" font-family="Inter,Arial" font-size="12">Viktoria-Luise-Platz</text>
+<circle cx="164" cy="474" r="5" fill="white" stroke="#111" stroke-width="2"/>
+<text x="174" y="478" text-anchor="start" font-family="Inter,Arial" font-size="12">Change @ Nollendorfplatz</text>
+<circle cx="164" cy="564" r="5" fill="white" stroke="#111" stroke-width="2"/>
+<text x="154" y="568" text-anchor="end" font-family="Inter,Arial" font-size="12">Bülowstr.</text>
+<circle cx="164" cy="654" r="5" fill="white" stroke="#111" stroke-width="2"/>
+<text x="174" y="658" text-anchor="start" font-family="Inter,Arial" font-size="12">Change @ Gleisdreieck</text>
+<circle cx="164" cy="744" r="5" fill="white" stroke="#111" stroke-width="2"/>
+<text x="154" y="748" text-anchor="end" font-family="Inter,Arial" font-size="12">Change @ Möckernbrücke</text>
+<circle cx="164" cy="834" r="5" fill="white" stroke="#111" stroke-width="2"/>
+<text x="174" y="838" text-anchor="start" font-family="Inter,Arial" font-size="12">Change @ Hallesches Tor</text>
+<circle cx="164" cy="924" r="5" fill="white" stroke="#111" stroke-width="2"/>
+<text x="154" y="928" text-anchor="end" font-family="Inter,Arial" font-size="12">Kochstr./Checkpoint Charlie</text>
+<circle cx="164" cy="1014" r="5" fill="white" stroke="#111" stroke-width="2"/>
+<text x="174" y="1018" text-anchor="start" font-family="Inter,Arial" font-size="12">Stadtmitte</text>
+<circle cx="164" cy="1104" r="5" fill="white" stroke="#111" stroke-width="2"/>
+<text x="154" y="1108" text-anchor="end" font-family="Inter,Arial" font-size="12">Change @ Unter den Linden</text>
+<circle cx="164" cy="1194" r="5" fill="white" stroke="#111" stroke-width="2"/>
+<text x="174" y="1198" text-anchor="start" font-family="Inter,Arial" font-size="12">Museumsinsel</text>
+<circle cx="164" cy="1284" r="5" fill="white" stroke="#111" stroke-width="2"/>
+<text x="154" y="1288" text-anchor="end" font-family="Inter,Arial" font-size="12">Rotes Rathaus</text>
+<circle cx="164" cy="1374" r="5" fill="white" stroke="#111" stroke-width="2"/>
+<text x="174" y="1378" text-anchor="start" font-family="Inter,Arial" font-size="12">Change @ Alexanderplatz</text>
+<circle cx="164" cy="1464" r="5" fill="white" stroke="#111" stroke-width="2"/>
+<text x="154" y="1468" text-anchor="end" font-family="Inter,Arial" font-size="12">Change @ Jannowitzbrücke</text>
+<text x="24" y="1500" font-family="Inter,Arial" font-size="12" font-weight="600">Legend</text>
+<rect x="24" y="1504" width="18" height="10" fill="#6DB33F"/>
+<text x="50" y="1512" font-family="Inter,Arial" font-size="12">U1</text>
+<rect x="24" y="1522" width="18" height="10" fill="#E31E2D"/>
+<text x="50" y="1530" font-family="Inter,Arial" font-size="12">U2</text>
+<rect x="24" y="1540" width="18" height="10" fill="#00A18E"/>
+<text x="50" y="1548" font-family="Inter,Arial" font-size="12">U3</text>
+<rect x="24" y="1558" width="18" height="10" fill="#FFD300"/>
+<text x="50" y="1566" font-family="Inter,Arial" font-size="12">U4</text>
+<rect x="24" y="1576" width="18" height="10" fill="#7C4E1F"/>
+<text x="50" y="1584" font-family="Inter,Arial" font-size="12">U5</text>
+<rect x="24" y="1594" width="18" height="10" fill="#7F2787"/>
+<text x="50" y="1602" font-family="Inter,Arial" font-size="12">U6</text>
+<rect x="24" y="1612" width="18" height="10" fill="#0F67B5"/>
+<text x="50" y="1620" font-family="Inter,Arial" font-size="12">U7</text>
+<rect x="24" y="1630" width="18" height="10" fill="#1F3A93"/>
+<text x="50" y="1638" font-family="Inter,Arial" font-size="12">U8</text>
+<rect x="24" y="1648" width="18" height="10" fill="#F39C12"/>
+<text x="50" y="1656" font-family="Inter,Arial" font-size="12">U9</text>
+</svg>
