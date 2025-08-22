@@ -223,6 +223,153 @@ def a_star_shortest_all_lines(line_to_order: Dict[str, List[str]], station_to_li
 
     raise RuntimeError("No route found that rides every line exactly once. (Graph might be disconnected with current constraints.)")
 
+from typing import List
+
+def render_route_diagram(route: List[Segment], path: str) -> None:
+    """
+    Render a simple schematic of the computed route as an SVG (and PNG if cairosvg is available).
+    - Single horizontal line, color changes per segment's U-line.
+    - Station markers with names.
+    - Legend of line colors.
+    """
+    if not route:
+        print("[diagram] No route to render.")
+        return
+
+    # Distinct colors (approx metro-like; not claiming official BVG hex codes)
+    LINE_COLORS = {
+        "U1": "#6DB33F",  # green
+        "U2": "#E31E2D",  # red
+        "U3": "#00A18E",  # teal
+        "U4": "#FFD300",  # yellow
+        "U5": "#7C4E1F",  # brown
+        "U6": "#7F2787",  # purple
+        "U7": "#0F67B5",  # blue
+        "U8": "#1F3A93",  # dark blue
+        "U9": "#F39C12",  # orange
+    }
+    def color_for(line_code: str) -> str:
+        return LINE_COLORS.get(line_code.upper(), "#333333")
+
+    # Build the full station sequence (dedup consecutive overlap at segment joins)
+    stations: List[str] = []
+    segment_spans = []  # (start_index, end_index_exclusive, line_code)
+    cur_index = 0
+    for seg in route:
+        stops = seg.stops
+        if not stations:
+            stations.extend(stops)
+            segment_spans.append((0, len(stops)-1, seg.line.upper()))
+            cur_index = len(stops)-1
+        else:
+            # Drop duplicate first stop if it equals previous end
+            if stops and stations[-1] == stops[0]:
+                stations.extend(stops[1:])
+                span_start = cur_index
+                cur_index = cur_index + (len(stops)-1)
+                segment_spans.append((span_start, cur_index, seg.line.upper()))
+            else:
+                stations.extend(stops)
+                span_start = cur_index
+                cur_index = cur_index + len(stops)
+                segment_spans.append((span_start, cur_index, seg.line.upper()))
+
+    # Canvas metrics
+    station_gap = 100    # px distance per hop
+    margin_x = 80
+    margin_y = 80
+    rail_y   = margin_y + 100
+    r = 5  # node radius
+
+    width  = margin_x*2 + station_gap * max(1, (len(stations)-1))
+    height = rail_y + 220
+
+    # Precompute station positions
+    coords = {}
+    for i, name in enumerate(stations):
+        x = margin_x + i * station_gap
+        y = rail_y
+        coords[i] = (x, y)
+
+    # SVG builder
+    def esc(t: str) -> str:
+        return (t.replace("&","&amp;")
+                .replace("<","&lt;")
+                .replace(">","&gt;"))
+
+    parts = []
+    parts.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">')
+    parts.append('<rect x="0" y="0" width="100%" height="100%" fill="white"/>')
+    parts.append(f'<text x="{margin_x}" y="{margin_y-20}" font-family="Inter,Arial" font-size="18" font-weight="600">Berlin U-Bahn — ride every line once (schematic)</text>')
+
+    # Draw pale backbone
+    for i in range(len(stations)-1):
+        x1,y1 = coords[i]
+        x2,y2 = coords[i+1]
+        parts.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#E0E0E0" stroke-width="10" stroke-linecap="round"/>')
+
+    # Draw colored segments per line
+    for a, b, line_code in segment_spans:
+        if b <= a:
+            continue
+        for i in range(a, b):
+            x1,y1 = coords[i]
+            x2,y2 = coords[i+1]
+            parts.append(
+                f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" '
+                f'stroke="{color_for(line_code)}" stroke-width="6" stroke-linecap="round"/>'
+            )
+        # label the segment at its midpoint
+        mid_i = (a + b) // 2
+        mx,my = coords[mid_i]
+        parts.append(
+            f'<text x="{mx}" y="{my-18}" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="{color_for(line_code)}">{esc(line_code)}</text>'
+        )
+
+    # Station circles + labels (alternate above/below to reduce overlap)
+    for i, name in enumerate(stations):
+        x,y = coords[i]
+        parts.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="white" stroke="#111" stroke-width="2"/>')
+        # Place labels alternately; show "Start" and "Change" cues
+        anchor = "middle"
+        label_y = y + (18 if i % 2 == 0 else -12)
+        label = name
+        if i == 0:
+            label = f"START: {name}"
+        elif i in {span[1] for span in segment_spans}:  # segment end => change point
+            label = f"Change @ {name}"
+        parts.append(f'<text x="{x}" y="{label_y}" text-anchor="{anchor}" font-family="Inter,Arial" font-size="11">{esc(label)}</text>')
+
+    # Legend
+    legend_x = margin_x
+    legend_y = rail_y + 40
+    dy = 18
+    parts.append(f'<text x="{legend_x}" y="{legend_y-12}" font-family="Inter,Arial" font-size="12" font-weight="600">Legend</text>')
+    legend_lines = sorted({lc for _,_,lc in segment_spans})
+    for i, lc in enumerate(legend_lines):
+        y = legend_y + i*dy
+        parts.append(f'<rect x="{legend_x}" y="{y-10}" width="18" height="10" fill="{color_for(lc)}"/>')
+        parts.append(f'<text x="{legend_x+26}" y="{y-2}" font-family="Inter,Arial" font-size="12">{esc(lc)}</text>')
+
+    parts.append("</svg>")
+    svg = "\n".join(parts)
+
+    # Write SVG
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(svg)
+    print(f"[diagram] Wrote SVG: {path}")
+
+    # Optional PNG (requires cairosvg; install via: uv pip install cairosvg)
+    try:
+        import cairosvg  # type: ignore
+        png_path = path.rsplit(".", 1)[0] + ".png"
+        cairosvg.svg2png(bytestring=svg.encode("utf-8"), write_to=png_path)
+        print(f"[diagram] Wrote PNG: {png_path}")
+    except Exception as e:
+        # benign if cairosvg not installed
+        print(f"[diagram] PNG not produced (cairosvg missing or failed): {e.__class__.__name__}")
+
 def print_route(route: List[Segment]):
     print("\n---ROUTE---")
     if not route:
@@ -251,6 +398,8 @@ def main():
     route, cost = a_star_shortest_all_lines(line_to_order, station_to_lines)
     print_route(route)
     print(f"\nTotal stations traveled (hops): {cost}")
+    # Render
+    render_route_diagram(route, "./assets/route.svg")
 
 if __name__ == "__main__":
     main()
