@@ -1,0 +1,196 @@
+line,a,b
+u1,Uhlandstr.,Kurfürstendamm
+u1,Kurfürstendamm,Wittenbergplatz
+u1,Wittenbergplatz,Nollendorfplatz
+u1,Nollendorfplatz,Kurfürstenstr.
+u1,Kurfürstenstr.,Gleisdreieck
+u1,Gleisdreieck,Möckernbrücke
+u1,Möckernbrücke,Hallesches Tor
+u1,Hallesches Tor,Prinzenstr.
+u1,Prinzenstr.,Kottbusser Tor
+u1,Kottbusser Tor,Görlitzer Bahnhof
+u1,Görlitzer Bahnhof,Schlesisches Tor
+u1,Schlesisches Tor,Warschauer Str.
+u2,Ruhleben,Olympiastadion
+u2,Olympiastadion,Neu-Westend
+u2,Neu-Westend,Theodor-Heuss-Platz
+u2,Theodor-Heuss-Platz,Kaiserdamm
+u2,Kaiserdamm,Sophie-Charlotte-Platz
+u2,Sophie-Charlotte-Platz,Bismarckstr.
+u2,Bismarckstr.,Deutsche Oper
+u2,Deutsche Oper,Ernst-Reuter-Platz
+u2,Ernst-Reuter-Platz,Zoologischer Garten
+u2,Zoologischer Garten,Wittenbergplatz
+u2,Wittenbergplatz,Nollendorfplatz
+u2,Nollendorfplatz,Bülowstr.
+u2,Bülowstr.,Gleisdreieck
+u2,Gleisdreieck,Mendelssohn-Bartholdy-Park
+u2,Mendelssohn-Bartholdy-Park,Potsdamer Platz
+u2,Potsdamer Platz,Mohrenstr.
+u2,Mohrenstr.,Stadtmitte
+u2,Stadtmitte,Hausvogteiplatz
+u2,Hausvogteiplatz,Spittelmarkt
+u2,Spittelmarkt,Märkisches Museum
+u2,Märkisches Museum,Klosterstr.
+u2,Klosterstr.,Alexanderplatz
+u2,Alexanderplatz,Rosa-Luxemburg-Platz
+u2,Rosa-Luxemburg-Platz,Senefelderplatz
+u2,Senefelderplatz,Eberswalder Str.
+u2,Eberswalder Str.,Schönhauser Allee
+u2,Schönhauser Allee,Vinetastr.
+u2,Vinetastr.,Pankow
+u3,Krumme Lanke,Onkel Toms Hütte
+u3,Onkel Toms Hütte,Oskar-Helene-Heim
+u3,Oskar-Helene-Heim,Freie Universität (Thielplatz)
+u3,Freie Universität (Thielplatz),Dahlem-Dorf
+u3,Dahlem-Dorf,Podbielskiallee
+u3,Podbielskiallee,Breitenbachplatz
+u3,Breitenbachplatz,Rüdesheimer Platz
+u3,Rüdesheimer Platz,Heidelberger Platz
+u3,Heidelberger Platz,Hohenzollernplatz
+u3,Hohenzollernplatz,Fehrbelliner Platz
+u3,Fehrbelliner Platz,Spichernstr.
+u3,Spichernstr.,Augsburger Str.
+u3,Augsburger Str.,Wittenbergplatz
+u3,Wittenbergplatz,Nollendorfplatz
+u3,Nollendorfplatz,Kurfürstenstr.
+u3,Kurfürstenstr.,Gleisdreieck
+u3,Gleisdreieck,Möckernbrücke
+u3,Möckernbrücke,Hallesches Tor
+u3,Hallesches Tor,Prinzenstr.
+u3,Prinzenstr.,Kottbusser Tor
+u3,Kottbusser Tor,Görlitzer Bahnhof
+u3,Görlitzer Bahnhof,Schlesisches Tor
+u3,Schlesisches Tor,Warschauer Str.
+u4,Nollendorfplatz,Viktoria-Luise-Platz
+u4,Viktoria-Luise-Platz,Bayerischer Platz
+u4,Bayerischer Platz,Rathaus Schöneberg
+u4,Rathaus Schöneberg,Innsbrucker Platz
+u5,Hauptbahnhof,Brandenburger Tor
+u5,Brandenburger Tor,Unter den Linden
+u5,Unter den Linden,Museumsinsel
+u5,Museumsinsel,Rotes Rathaus
+u5,Rotes Rathaus,Alexanderplatz
+u5,Alexanderplatz,Schillingstr.
+u5,Schillingstr.,Strausberger Platz
+u5,Strausberger Platz,Weberwiese
+u5,Weberwiese,Frankfurter Tor
+u5,Frankfurter Tor,Samariterstr.
+u5,Samariterstr.,Frankfurter Allee
+u5,Frankfurter Allee,Magdalenenstr.
+u5,Magdalenenstr.,Lichtenberg
+u5,Lichtenberg,Friedrichsfelde
+u5,Friedrichsfelde,Tierpark
+u5,Tierpark,Biesdorf-Süd
+u5,Biesdorf-Süd,Elsterwerdaer Platz
+u5,Elsterwerdaer Platz,Wuhletal
+u5,Wuhletal,Kaulsdorf-Nord
+u5,Kaulsdorf-Nord,Kienberg (Gärten der Welt)
+u5,Kienberg (Gärten der Welt),Cottbusser Platz
+u5,Cottbusser Platz,Hellersdorf
+u5,Hellersdorf,Louis-Lewin-Str.
+u5,Louis-Lewin-Str.,Hönow
+u6,Alt-Tegel,Borsigwerke
+u6,Borsigwerke,Holzhauser Str.
+u6,Holzhauser Str.,Otisstr.
+u6,Otisstr.,Scharnweberstr.
+u6,Scharnweberstr.,Kurt-Schumacher-Platz
+u6,Kurt-Schumacher-Platz,Afrikanische Str.
+u6,Afrikanische Str.,Rehberge
+u6,Rehberge,Seestr.
+u6,Seestr.,Leopoldplatz
+u6,Leopoldplatz,Wedding
+u6,Wedding,Reinickendorfer Str.
+u6,Reinickendorfer Str.,Schwartzkopffstr.
+u6,Schwartzkopffstr.,Naturkundemuseum
+u6,Naturkundemuseum,Oranienburger Tor
+u6,Oranienburger Tor,Friedrichstr.
+u6,Friedrichstr.,Unter den Linden
+u6,Unter den Linden,Stadtmitte
+u6,Stadtmitte,Kochstr./Checkpoint Charlie
+u6,Kochstr./Checkpoint Charlie,Hallesches Tor
+u6,Hallesches Tor,Mehringdamm
+u6,Mehringdamm,Platz der Luftbrücke
+u6,Platz der Luftbrücke,Paradestr.
+u6,Paradestr.,Tempelhof
+u6,Tempelhof,Alt-Tempelhof
+u6,Alt-Tempelhof,Kaiserin-Augusta-Str.
+u6,Kaiserin-Augusta-Str.,Ullsteinstraße
+u6,Ullsteinstraße,Alt-Mariendorf
+u7,Rathaus Spandau,Altstadt Spandau
+u7,Altstadt Spandau,Zitadelle
+u7,Zitadelle,Haselhorst
+u7,Haselhorst,Paulsternstr.
+u7,Paulsternstr.,Rohrdamm
+u7,Rohrdamm,Siemensdamm
+u7,Siemensdamm,Halemweg
+u7,Halemweg,Jakob-Kaiser-Platz
+u7,Jakob-Kaiser-Platz,Jungfernheide
+u7,Jungfernheide,Mierendorffplatz
+u7,Mierendorffplatz,Richard-Wagner-Platz
+u7,Richard-Wagner-Platz,Bismarckstr.
+u7,Bismarckstr.,Wilmersdorfer Str.
+u7,Wilmersdorfer Str.,Adenauerplatz
+u7,Adenauerplatz,Konstanzer Str.
+u7,Konstanzer Str.,Fehrbelliner Platz
+u7,Fehrbelliner Platz,Blissestraße
+u7,Blissestraße,Berliner Str.
+u7,Berliner Str.,Bayerischer Platz
+u7,Bayerischer Platz,Eisenacher Str.
+u7,Eisenacher Str.,Kleistpark
+u7,Kleistpark,Yorckstr.
+u7,Yorckstr.,Möckernbrücke
+u7,Möckernbrücke,Mehringdamm
+u7,Mehringdamm,Gneisenaustr.
+u7,Gneisenaustr.,Südstern
+u7,Südstern,Hermannplatz
+u7,Hermannplatz,Rathaus Neukölln
+u7,Rathaus Neukölln,Karl-Marx-Str.
+u7,Karl-Marx-Str.,Neukölln
+u7,Neukölln,Grenzallee
+u7,Grenzallee,Blaschkoallee
+u7,Blaschkoallee,Parchimer Allee
+u7,Parchimer Allee,Britz-Süd
+u7,Britz-Süd,Johannisthaler Chaussee
+u7,Johannisthaler Chaussee,Wutzkyallee
+u7,Wutzkyallee,Zwickauer Damm
+u7,Zwickauer Damm,Rudow
+u8,Wittenau,Karl-Bonhoeffer-Nervenklinik
+u8,Karl-Bonhoeffer-Nervenklinik,Lindauer Allee
+u8,Lindauer Allee,Paracelsus-Bad
+u8,Paracelsus-Bad,Residenzstr.
+u8,Residenzstr.,Franz-Neumann-Platz (Am Schäfersee)
+u8,Franz-Neumann-Platz (Am Schäfersee),Osloer Str.
+u8,Osloer Str.,Pankstr.
+u8,Pankstr.,Gesundbrunnen
+u8,Gesundbrunnen,Voltastraße
+u8,Voltastraße,Bernauer Str.
+u8,Bernauer Str.,Rosenthaler Platz
+u8,Rosenthaler Platz,Weinmeisterstr.
+u8,Weinmeisterstr.,Alexanderplatz
+u8,Alexanderplatz,Jannowitzbrücke
+u8,Jannowitzbrücke,Heinrich-Heine-Str.
+u8,Heinrich-Heine-Str.,Moritzplatz
+u8,Moritzplatz,Kottbusser Tor
+u8,Kottbusser Tor,Schönleinstr.
+u8,Schönleinstr.,Hermannplatz
+u8,Hermannplatz,Boddinstr.
+u8,Boddinstr.,Leinestr.
+u8,Leinestr.,Hermannstr.
+u9,Osloer Str.,Nauener Platz
+u9,Nauener Platz,Leopoldplatz
+u9,Leopoldplatz,Amrumer Str.
+u9,Amrumer Str.,Westhafen
+u9,Westhafen,Birkenstr.
+u9,Birkenstr.,Turmstr.
+u9,Turmstr.,Hansaplatz
+u9,Hansaplatz,Zoologischer Garten
+u9,Zoologischer Garten,Kurfürstendamm
+u9,Kurfürstendamm,Spichernstr.
+u9,Spichernstr.,Güntzelstr.
+u9,Güntzelstr.,Berliner Str.
+u9,Berliner Str.,Bundesplatz
+u9,Bundesplatz,Friedrich-Wilhelm-Platz
+u9,Friedrich-Wilhelm-Platz,Walther-Schreiber-Platz
+u9,Walther-Schreiber-Platz,Schloßstr.
+u9,Schloßstr.,Rathaus Steglitz
